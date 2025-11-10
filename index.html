@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meriem Taleb - Web Developer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #b1b493;
+            --secondary-color: #232931;
+            --accent-color: #a0f669;
+            --text-color: #333;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #9a9c7a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title .subheading {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            padding: 10px 0;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+        
+        .logo span {
+            color: var(--primary-color);
+        }
+        
+        .nav-menu {
+            display: flex;
+        }
+        .nav-menu li {
+            margin-left: 30px;
+        }
+        
+        .nav-menu a {
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .nav-menu a:hover:after,
+        .nav-menu a.active:after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            background-color: var(--light-color);
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-text .subheading {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .hero-text h1 span {
+            color: var(--primary-color);
+        }
+        
+        .hero-text p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* About Section */
+        .about {
+            background-color: white;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-image {
+            flex: 1;
+        }
+        
+        .about-image img {
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+        
+        .about-info {
+            margin: 30px 0;
+        }
+        
+        .about-info li {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .about-info li span:first-child {
+            font-weight: 600;
+            width: 150px;
+            color: var(--dark-color);
+        }
+        
+        .about-info li span:last-child {
+            color: #666;
+        }
+        
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .interest-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background-color: var(--light-color);
+            border-radius: 5px;
+        }
+        
+        .interest-item i {
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+        
+        /* Skills Section */
+        .skills {
+            background-color: var(--light-color);
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-item {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .skill-item h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .skill-progress {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+        
+        .skill-progress svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        
+        .skill-progress circle {
+            fill: none;
+            stroke-width: 10;
+            stroke-linecap: round;
+        }
+        
+        .skill-progress .bg {
+            stroke: #f0f0f0;
+        }
+        
+        .skill-progress .progress {
+            stroke: var(--primary-color);
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 1.5s ease;
+        }
+        
+        .skill-percent {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+        
+        .skill-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+        }
+        
+        .skill-stats div {
+            text-align: center;
+        }
+        
+        .skill-stats .value {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .skill-stats .label {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: white;
+        }
+        
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-item {
+            background-color: var(--light-color);
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .service-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            transition: var(--transition);
+        }
+        
+        .service-item:hover .service-icon {
+            background-color: var(--dark-color);
+            transform: scale(1.1);
+        }
+        
+        .service-icon i {
+            font-size: 30px;
+            color: white;
+        }
+        
+        .service-item h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .service-item p {
+            color: #666;
+        }
+        
+        /* Projects Section */
+        .projects {
+            background-color: var(--light-color);
+        }
+        
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 300px;
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition);
+        }
+        
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .project-item:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        .project-item:hover .project-image {
+            transform: scale(1.1);
+        }
+        
+        .project-overlay h3 {
+            font-size: 22px;
+            color: white;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .project-overlay p {
+            color: #ddd;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .project-link {
+            color: white;
+            border: 2px solid white;
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .project-link:hover {
+            background-color: white;
+            color: var(--dark-color);
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: white;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .contact-icon i {
+            color: white;
+            font-size: 20px;
+        }
+        
+        .contact-details h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+        
+        .contact-details p {
+            color: #666;
+        }
+        
+        .contact-form {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-column p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+           .footer-links {
+         display: flex;
+         flex-direction: column;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+        
+        .footer-links i {
+            margin-right: 8px;
+            color: var(--primary-color);
+        }
+
+        
+        /* Responsive Styles */
+        @media (max-width: 991px) {
+            .hero-content,
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .hero-text,
+            .about-text {
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-menu li {
+                margin: 15px 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .section-title h2 {
+                font-size: 32px;
+            }
+            
+            .hero-text h1 {
+                font-size: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .hero-text h1 {
+                font-size: 36px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+                text-align: center;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .about-text h2 {
+                font-size: 32px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-text h1 {
+                font-size: 32px;
+            }
+            
+            .section-title h2 {
+                font-size: 26px;
+            }
+            
+            .about-text h2 {
+                font-size: 28px;
+            }
+            
+            .skill-item,
+            .service-item {
+                padding: 25px 20px;
+            }
+            
+            .contact-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Meriem <span>Taleb</span></a>
+                
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#footer" class="nav-link">Contact</a></li>
+                </ul>
+                
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="subheading">Hello! I am Meriem</span>
+                    <h1>Creative <span>Web Developer</span><br>Happy to Make Your Idea Come True</h1>
+                    <p>I'm a passionate web developer with expertise in creating modern, responsive websites and web applications that deliver exceptional user experiences.</p>
+                  
+                </div>
+                <div class="hero-image">
+                    <img src="images/Work_from_home.jpg" alt="Meriem Taleb - Web Developer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <span class="subheading">My Intro</span>
+                <h2>About Me</h2>
+                <p>Get to know more about my background, experience, and interests</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+              <img src="images/Work_from_home.jpg" alt="">
+                </div>
+                <div class="about-text">
+                    <h2>My Background & Experience</h2>
+                    <p>I'm a passionate web developer with a strong focus on creating clean, efficient, and user-friendly websites. With expertise in both front-end and back-end technologies, I bring ideas to life through code.</p>
+                    <p>My journey in web development started several years ago, and I've been constantly learning and adapting to new technologies ever since. I believe in writing clean, maintainable code and creating solutions that solve real problems.</p>
+                    
+                    <ul class="about-info">
+                        <li><span>Name:</span> <span>Meriem Taleb</span></li>
+                        <li><span>Date of birth:</span> <span>April 23, 2003</span></li>
+                        <li><span>Email:</span> <span>meriemtaleb55@gmail.com</span></li>
+                        <li><span>From:</span> <span>Algeria</span></li>
+                    </ul>
+                    
+                    <div class="interests">
+                        <div class="interest-item">
+                            <i class="fas fa-music"></i>
+                            <span>Music</span>
+                        </div>
+                        <div class="interest-item">
+                            <i class="fas fa-plane"></i>
+                            <span>Travel</span>
+                        </div>
+                        <div class="interest-item">
+                            <i class="fas fa-film"></i>
+                            <span>Movies</span>
+                        </div>
+                        <div class="interest-item">
+                            <i class="fas fa-book"></i>
+                            <span>Reading</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-title">
+                <span class="subheading">Skills</span>
+                <h2>My Skills</h2>
+                <p>Here are the technologies and tools I work with</p>
+            </div>
+            
+            <div class="skills-container">
+                <div class="skill-item">
+                    <h3>HTML & CSS</h3>
+                    <div class="skill-progress">
+                        <svg>
+                            <circle class="bg" cx="75" cy="75" r="70"></circle>
+                            <circle class="progress" cx="75" cy="75" r="70" data-percent="95"></circle>
+                        </svg>
+                        <div class="skill-percent">95%</div>
+                    </div>
+                    <div class="skill-stats">
+                        <div>
+                            <div class="value">28%</div>
+                            <div class="label">Last week</div>
+                        </div>
+                        <div>
+                            <div class="value">60%</div>
+                            <div class="label">Last month</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <h3>JavaScript</h3>
+                    <div class="skill-progress">
+                        <svg>
+                            <circle class="bg" cx="75" cy="75" r="70"></circle>
+                            <circle class="progress" cx="75" cy="75" r="70" data-percent="85"></circle>
+                        </svg>
+                        <div class="skill-percent">85%</div>
+                    </div>
+                    <div class="skill-stats">
+                        <div>
+                            <div class="value">22%</div>
+                            <div class="label">Last week</div>
+                        </div>
+                        <div>
+                            <div class="value">55%</div>
+                            <div class="label">Last month</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <h3>PHP & Laravel</h3>
+                    <div class="skill-progress">
+                        <svg>
+                            <circle class="bg" cx="75" cy="75" r="70"></circle>
+                            <circle class="progress" cx="75" cy="75" r="70" data-percent="75"></circle>
+                        </svg>
+                        <div class="skill-percent">75%</div>
+                    </div>
+                    <div class="skill-stats">
+                        <div>
+                            <div class="value">18%</div>
+                            <div class="label">Last week</div>
+                        </div>
+                        <div>
+                            <div class="value">45%</div>
+                            <div class="label">Last month</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <h3>MySQL</h3>
+                    <div class="skill-progress">
+                        <svg>
+                            <circle class="bg" cx="75" cy="75" r="70"></circle>
+                            <circle class="progress" cx="75" cy="75" r="70" data-percent="80"></circle>
+                        </svg>
+                        <div class="skill-percent">80%</div>
+                    </div>
+                    <div class="skill-stats">
+                        <div>
+                            <div class="value">20%</div>
+                            <div class="label">Last week</div>
+                        </div>
+                        <div>
+                            <div class="value">50%</div>
+                            <div class="label">Last month</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <h3>React</h3>
+                    <div class="skill-progress">
+                        <svg>
+                            <circle class="bg" cx="75" cy="75" r="70"></circle>
+                            <circle class="progress" cx="75" cy="75" r="70" data-percent="70"></circle>
+                        </svg>
+                        <div class="skill-percent">70%</div>
+                    </div>
+                    <div class="skill-stats">
+                        <div>
+                            <div class="value">15%</div>
+                            <div class="label">Last week</div>
+                        </div>
+                        <div>
+                            <div class="value">40%</div>
+                            <div class="label">Last month</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <h3>Git & GitHub</h3>
+                    <div class="skill-progress">
+                        <svg>
+                            <circle class="bg" cx="75" cy="75" r="70"></circle>
+                            <circle class="progress" cx="75" cy="75" r="70" data-percent="90"></circle>
+                        </svg>
+                        <div class="skill-percent">90%</div>
+                    </div>
+                    <div class="skill-stats">
+                        <div>
+                            <div class="value">25%</div>
+                            <div class="label">Last week</div>
+                        </div>
+                        <div>
+                            <div class="value">65%</div>
+                            <div class="label">Last month</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <span class="subheading">Services</span>
+                <h2>What I Do</h2>
+                <p>I offer a range of services to help bring your digital ideas to life</p>
+            </div>
+            
+            <div class="services-container">
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>Building responsive, modern websites and web applications using the latest technologies and best practices.</p>
+                </div>
+                
+          
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Responsive Design</h3>
+                    <p>Ensuring websites look and function perfectly on all devices, from desktops to smartphones.</p>
+                </div>
+                
+         
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Website Maintenance</h3>
+                    <p>Providing ongoing support, updates, and maintenance to keep your website running smoothly.</p>
+                </div>
+                
+  
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-title">
+                <span class="subheading">Portfolio
+                <h2>My Projects</h2>
+                <p>Here are some of my recent works that I'm proud of</p>
+               <div class="projects-container">
+                   <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/portfolio.jpg');"></div>
+                    <div class="project-overlay">
+                        <h3>responsive portfolio</h3>
+                        <p>Productivity application with drag-and-drop functionality</p>
+                        <a href="/portfolio.html" class="project-link">View Project</a>
+                    </div>
+                </div> 
+                <div class="projects-container">
+                  <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/doctor.jpg')"></div>
+                    <div class="project-overlay">
+                        <h3> doctor's website</h3>
+                        <p>Productivity application with drag-and-drop functionality</p>
+                        <a href="/doctor.html" class="project-link">View Project</a>
+                    </div>
+                  </div>
+                </div>
+              <div class="projects-container">
+
+            <div class="project-item">
+                <div class="project-image" style="background-image: url('images/laptop.jpg')"></div>
+                    <div class="project-overlay">
+                        <h3>computers shop</h3>
+                        <p>Productivity application with drag-and-drop functionality</p>
+                        <a href="/computer.html" class="project-link">View Project</a>
+                    </div>
+                </div>
+            </div>
+         
+            
+            
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+  <footer   id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Meriem Taleb</h3>
+                    <p>A passionate web developer dedicated to creating beautiful and functional websites that deliver exceptional user experiences.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                 <ul class="footer-links">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-chevron-right"></i>Home</a></li>
+                    <li><a href="index.html#about" class="nav-link"><i class="fas fa-chevron-right"></i>About</a></li>
+                    <li><a href="index.html#skills" class="nav-link"><i class="fas fa-chevron-right"></i>Skills</a></li>
+                    <li><a href="index.html#services" class="nav-link"><i class="fas fa-chevron-right"></i>Services</a></li>
+                    <li><a href="index.html#projects" class="nav-link"><i class="fas fa-chevron-right"></i>Projects</a></li>
+                    <li><a href="#footer" class="nav-link"><i class="fas fa-chevron-right"></i>Contact</a></li>
+                </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Web Design</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Web Development</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Responsive Design</a></li>                        
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Website Maintenance</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Have a Question?</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Algeria</li>
+                        <li><i class="fas fa-envelope"></i> meriemtaleb55@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }));
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Animate skill progress bars on scroll
+        const animateSkills = () => {
+            const skillItems = document.querySelectorAll('.skill-item');
+            
+            skillItems.forEach(item => {
+                const progressCircle = item.querySelector('.progress');
+                const percentElement = item.querySelector('.skill-percent');
+                const percent = progressCircle.getAttribute('data-percent');
+                
+                // Calculate the stroke-dashoffset based on percentage
+                const circumference = 2 * Math.PI * 70;
+                const offset = circumference - (percent / 100) * circumference;
+                
+                progressCircle.style.strokeDashoffset = offset;
+                percentElement.textContent = `${percent}%`;
+            });
+        };
+        
+        // Initialize skills animation when in viewport
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateSkills();
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('.skills'));
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
